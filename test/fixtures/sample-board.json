@@ -1,0 +1,276 @@
+{
+  "_comment": "SYNTHETIC test data in the shape of a Darwin GetDepBoardWithDetails response. Not real National Rail data.",
+  "generatedAt": "2026-01-01T22:00:00+00:00",
+  "locationName": "Upton Parva",
+  "crs": "UPV",
+  "filterLocationName": "Kingsbridge Central",
+  "filtercrs": "KGC",
+  "filterType": "to",
+  "platformAvailable": true,
+  "areServicesAvailable": true,
+  "nrccMessages": [
+    {
+      "Value": "<p>Engineering works between Midway and Kingsbridge Central&nbsp;this weekend. Fish &amp; chips are <b>not</b> affected. See <a href=\"https://example.com/disruptions/sample\">details</a>.</p>"
+    }
+  ],
+  "trainServices": [
+    {
+      "serviceID": "SAMPLE0001",
+      "std": "22:05",
+      "etd": "On time",
+      "operator": "Example Railways",
+      "operatorCode": "XR",
+      "serviceType": "train",
+      "isCancelled": false,
+      "filterLocationCancelled": false,
+      "origin": [
+        {
+          "locationName": "Upton Parva",
+          "crs": "UPV"
+        }
+      ],
+      "destination": [
+        {
+          "locationName": "Kingsbridge Central",
+          "crs": "KGC"
+        }
+      ],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            {
+              "locationName": "Midway",
+              "crs": "MDW",
+              "st": "22:40",
+              "et": "On time",
+              "isCancelled": false
+            },
+            {
+              "locationName": "Kingsbridge Central",
+              "crs": "KGC",
+              "st": "23:13",
+              "et": "On time",
+              "isCancelled": false
+            }
+          ]
+        }
+      ],
+      "platform": "4"
+    },
+    {
+      "serviceID": "SAMPLE0002",
+      "std": "22:15",
+      "etd": "22:26",
+      "operator": "Example Railways",
+      "operatorCode": "XR",
+      "serviceType": "train",
+      "isCancelled": false,
+      "filterLocationCancelled": false,
+      "origin": [
+        {
+          "locationName": "Upton Parva",
+          "crs": "UPV"
+        }
+      ],
+      "destination": [
+        {
+          "locationName": "Kingsbridge Central",
+          "crs": "KGC"
+        }
+      ],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            {
+              "locationName": "Midway",
+              "crs": "MDW",
+              "st": "22:50",
+              "et": "On time",
+              "isCancelled": false
+            },
+            {
+              "locationName": "Kingsbridge Central",
+              "crs": "KGC",
+              "st": "23:18",
+              "et": "23:26",
+              "isCancelled": false
+            }
+          ]
+        }
+      ],
+      "platform": "4",
+      "delayReason": "This service has been delayed by a signalling problem"
+    },
+    {
+      "serviceID": "SAMPLE0003",
+      "std": "22:35",
+      "etd": "On time",
+      "operator": "Example Railways",
+      "operatorCode": "XR",
+      "serviceType": "train",
+      "isCancelled": false,
+      "filterLocationCancelled": false,
+      "origin": [
+        {
+          "locationName": "Upton Parva",
+          "crs": "UPV"
+        }
+      ],
+      "destination": [
+        {
+          "locationName": "Kingsbridge Central",
+          "crs": "KGC"
+        }
+      ],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            {
+              "locationName": "Midway",
+              "crs": "MDW",
+              "st": "23:10",
+              "et": "On time",
+              "isCancelled": false
+            },
+            {
+              "locationName": "Kingsbridge Central",
+              "crs": "KGC",
+              "st": "23:43",
+              "et": "On time",
+              "isCancelled": false
+            }
+          ]
+        }
+      ],
+      "platform": "2"
+    },
+    {
+      "serviceID": "SAMPLE0004",
+      "std": "23:05",
+      "etd": "On time",
+      "operator": "Example Railways",
+      "operatorCode": "XR",
+      "serviceType": "train",
+      "isCancelled": false,
+      "filterLocationCancelled": false,
+      "origin": [
+        {
+          "locationName": "Upton Parva",
+          "crs": "UPV"
+        }
+      ],
+      "destination": [
+        {
+          "locationName": "Kingsbridge Central",
+          "crs": "KGC"
+        }
+      ],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            {
+              "locationName": "Midway",
+              "crs": "MDW",
+              "st": "23:40",
+              "et": "On time",
+              "isCancelled": false
+            },
+            {
+              "locationName": "Kingsbridge Central",
+              "crs": "KGC",
+              "st": "00:13",
+              "et": "On time",
+              "isCancelled": false
+            }
+          ]
+        }
+      ],
+      "platform": "4"
+    },
+    {
+      "serviceID": "SAMPLE0005",
+      "std": "23:15",
+      "etd": "On time",
+      "operator": "Example Railways",
+      "operatorCode": "XR",
+      "serviceType": "train",
+      "isCancelled": false,
+      "filterLocationCancelled": false,
+      "origin": [
+        {
+          "locationName": "Upton Parva",
+          "crs": "UPV"
+        }
+      ],
+      "destination": [
+        {
+          "locationName": "Kingsbridge Central",
+          "crs": "KGC"
+        }
+      ],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            {
+              "locationName": "Midway",
+              "crs": "MDW",
+              "st": "23:50",
+              "et": "On time",
+              "isCancelled": false
+            },
+            {
+              "locationName": "Kingsbridge Central",
+              "crs": "KGC",
+              "st": "00:24",
+              "et": "On time",
+              "isCancelled": false
+            }
+          ]
+        }
+      ],
+      "platform": "1"
+    },
+    {
+      "serviceID": "SAMPLE0006",
+      "std": "23:38",
+      "etd": "On time",
+      "operator": "Example Railways",
+      "operatorCode": "XR",
+      "serviceType": "train",
+      "isCancelled": false,
+      "filterLocationCancelled": false,
+      "origin": [
+        {
+          "locationName": "Upton Parva",
+          "crs": "UPV"
+        }
+      ],
+      "destination": [
+        {
+          "locationName": "Kingsbridge Central",
+          "crs": "KGC"
+        }
+      ],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            {
+              "locationName": "Midway",
+              "crs": "MDW",
+              "st": "00:12",
+              "et": "On time",
+              "isCancelled": false
+            },
+            {
+              "locationName": "Kingsbridge Central",
+              "crs": "KGC",
+              "st": "01:00",
+              "et": "On time",
+              "isCancelled": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

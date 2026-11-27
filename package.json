@@ -1,0 +1,15 @@
+{
+  "name": "platform-3",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "mock": "MOCK=1 node --env-file-if-exists=.env server.mjs",
+    "test": "node --test"
+  }
+}

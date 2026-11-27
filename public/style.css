@@ -1,0 +1,74 @@
+:root {
+  --amber: #ffb000;
+  --amber-dim: #7a5500;
+  --red: #ff4d3d;
+  --green: #9be37a;
+  --target: #7cc8ff; /* my stations: panel header "to" + arrival line */
+  --bg: #000;
+  --panel: #0b0b0b;
+  --line: #1e1e1e;
+  font-family: "Menlo", "DejaVu Sans Mono", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; background: var(--bg); color: var(--amber); }
+body { padding: max(12px, env(safe-area-inset-top)) 12px 24px; min-height: 100vh; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.brand { margin: 0 auto 0 0; font-size: 18px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 8px rgba(255, 176, 0, .6); }
+#tabs { display: flex; gap: 6px; }
+#tabs button {
+  font: inherit; font-size: 15px; letter-spacing: .05em; text-transform: uppercase;
+  background: transparent; color: var(--amber-dim); border: 1px solid var(--amber-dim);
+  padding: 6px 12px; border-radius: 4px; cursor: pointer;
+}
+#tabs button.active { color: #000; background: var(--amber); border-color: var(--amber); }
+#updated { font-size: 12px; color: var(--amber-dim); text-align: right; }
+#updated.stale { color: var(--red); }
+
+#board { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+
+.panel { min-width: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+  text-shadow: 0 0 6px rgba(255, 176, 0, .45);
+}
+.panel h2 { margin: 0 0 8px; font-size: 16px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; }
+.panel h2 .to { margin-left: auto; color: var(--target); font-weight: 700; text-shadow: 0 0 6px rgba(124, 200, 255, .45); }
+
+.alert a { color: var(--target); }
+.alert { font-size: 12px; color: var(--red); border-left: 2px solid var(--red); padding: 2px 8px; margin: 0 0 8px; text-shadow: none; }
+
+.row { display: grid; grid-template-columns: 5ch minmax(0, 1fr) auto auto; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line); font-size: 17px; align-items: baseline; }
+.row:first-of-type { border-top: 0; }
+.row .dest { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .arr { grid-column: 2 / -1; display: flex; flex-wrap: wrap; column-gap: 12px; margin-top: -8px; font-size: 12px; color: var(--amber-dim); text-shadow: none; }
+.row .arr b { color: var(--target); font-weight: 400; }
+.row .arr .when { white-space: nowrap; }
+.row.cancelled .arr .when { text-decoration: line-through; opacity: .6; }
+.row .tag { margin-left: auto; white-space: nowrap; color: var(--red); }
+.row .plat { color: var(--amber-dim); font-size: 13px; }
+.row .status { text-align: right; }
+.row .status.ok { color: var(--green); text-shadow: 0 0 6px rgba(155, 227, 122, .4); }
+.row .status.bad { color: var(--red); text-shadow: 0 0 6px rgba(255, 77, 61, .45); }
+.row.cancelled .time, .row.cancelled .dest { text-decoration: line-through; opacity: .6; }
+.row[data-toggle] { cursor: pointer; }
+.row[data-toggle]:focus-visible, .warn-btn:focus-visible, #tabs button:focus-visible { outline: 2px solid var(--target); outline-offset: 2px; }
+.warn-btn {
+  font: inherit; font-size: 13px; line-height: 1; margin-left: 8px; padding: 3px 6px; vertical-align: 2px; cursor: pointer;
+  background: transparent; color: var(--red); border: 1px solid rgba(255, 77, 61, .5); border-radius: 4px; text-shadow: none;
+}
+.warn-btn.on { background: var(--red); color: #000; }
+.reason { grid-column: 1 / -1; font-size: 12px; color: var(--red); opacity: .85; text-shadow: none; }
+
+.empty { color: var(--amber-dim); font-size: 14px; padding: 8px 0; }
+.error { color: var(--red); font-size: 14px; padding: 8px 0; }
+
+@media (min-width: 1200px) { .row { font-size: 22px; } .panel h2 { font-size: 20px; } }
+
+@media (max-width: 480px) {
+  .brand { font-size: 16px; }
+  .row { font-size: 16px; gap: 8px; }
+  #updated { order: 10; flex-basis: 100%; font-size: 11px; text-align: left; margin-top: -4px; }
+}
+
+footer { margin-top: 20px; font-size: 11px; line-height: 1.5; color: var(--amber-dim); text-align: center; }
+footer a { color: inherit; }

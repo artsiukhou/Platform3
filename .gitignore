@@ -1,0 +1,10 @@
+# secrets: .env and any variant (.env.local, .env.production…), except the template
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+config.local.js
+# raw API captures of personal routes (test/fixtures/ holds the committed, non-personal ones)
+/fixtures/
+.claude/settings.local.json
