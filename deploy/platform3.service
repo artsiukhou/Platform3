@@ -1,0 +1,25 @@
+# systemd user service: runs the container at boot and restarts it if it crashes.
+# Installed on the Pi by deploy.sh. %h is the Pi user's home directory.
+[Unit]
+Description=Platform 3 departure board
+StartLimitIntervalSec=0
+
+[Service]
+# TZ: train times are UK local, but containers default to UTC.
+# HOST and PORT are fixed here because they must match --publish; they override .env.
+# No root on the Pi, and a read-only container with no special privileges.
+ExecStart=/usr/bin/podman run --name platform3 --replace --rm --pull=never \
+  --log-driver=passthrough \
+  --read-only --cap-drop=all --security-opt=no-new-privileges \
+  --env TZ=Europe/London --env HOST=0.0.0.0 --env PORT=8787 \
+  --publish 8787:8787 \
+  --volume %h/platform3/.env:/app/.env:ro \
+  localhost/platform3
+ExecStop=/usr/bin/podman stop --ignore --time 1 platform3
+# 137 = killed by "podman stop"; that's a normal stop.
+SuccessExitStatus=137
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

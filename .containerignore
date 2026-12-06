@@ -1,0 +1,7 @@
+# Ignore everything, then allow only what the app needs (so .env can't end up in the image).
+*
+!package.json
+!*.mjs
+!config.*.js
+!public
+**/.DS_Store
