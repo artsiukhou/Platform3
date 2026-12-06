@@ -5,6 +5,8 @@
 node_modules/
 .DS_Store
 config.local.js
+# where deploy/deploy.sh deploys to
+deploy.local.env
 # raw API captures of personal routes (test/fixtures/ holds the committed, non-personal ones)
 /fixtures/
 .claude/settings.local.json

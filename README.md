@@ -50,6 +50,33 @@ ALLOWED_HOSTS=my-macbook.local   # comma-separated, no http:// or port
 
 The terminal logs the name of every refused request, so you can copy it from there.
 
+## Running it on a Raspberry Pi
+
+This keeps the board on all the time. It runs in a Podman container, so the Pi doesn't need Node. Your computer
+builds the container and sends it to the Pi. Use a 64-bit Raspberry Pi OS, and install
+[Podman](https://podman.io/docs/installation) on your computer too.
+
+1. On the Pi, install Podman and allow the board to run when you're not logged in:
+   ```sh
+   sudo apt install podman uidmap slirp4netns
+   sudo loginctl enable-linger $USER
+   ```
+2. On your computer, put your Pi's user and address in `deploy.local.env` (git-ignored), then deploy. The first run
+   creates `~/platform3/.env` on the Pi.
+   ```sh
+   echo 'PI_HOST=<user>@<pi-address>' > deploy.local.env
+   ./deploy/deploy.sh
+   ```
+3. On the Pi, run `nano ~/platform3/.env`, fill in `RDM_API_KEY` and set `ALLOWED_HOSTS` to
+   the Pi's name if you want to open the board by name.
+4. Run the deploy script again, then open `http://<pi-address>:8787`.
+
+To update the app or your routes, run the script again. After editing `.env` on the Pi, run
+`systemctl --user restart platform3` there. To see logs: `journalctl --user -u platform3 -f`.
+
+Anyone on your home network can open the board. Don't forward the port on your router: that would put it on the
+public internet.
+
 ## Data and licence
 
 Train data comes from National Rail Enquiries (Darwin) through the Rail Data Marketplace, under the terms you accept

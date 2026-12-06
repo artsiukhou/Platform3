@@ -18,7 +18,7 @@ build step. Plain ES modules only.
   `test/fixtures/sample-board.json`. Real captures go in the git-ignored `/fixtures/`. You
   may read them, but never copy them into committed files.
 - **No personal data in committed files.** The user's real stations live only in the
-  git-ignored `config.local.js`. Examples use Brighton/London Bridge/Victoria (config) or
+  git-ignored `config.local.js`, and their Pi's address only in `deploy.local.env`. Examples use Brighton/London Bridge/Victoria (config) or
   the fictional stations in the test fixture.
 - **No dependencies or build tools** unless the user asks for them.
 - **Hosting stays local** (no Cloudflare, no GitHub Pages) unless the user brings it up.
@@ -29,6 +29,9 @@ build step. Plain ES modules only.
   check). Put new logic here and test it.
 - `public/reasons.js`: maps reason text to short tags. Order matters (first match wins),
   and use word boundaries: "service" contains "ice".
+- `Containerfile`, `deploy/`: runs it on the user's Raspberry Pi (rootless Podman + a systemd user service).
+  The image is built on the laptop; treat the Pi as production (it only runs the image).
+  Only the user runs `deploy.sh`. New top-level runtime files must be added to `Containerfile` and `.containerignore`.
 - `config.example.js`: committed example. `config.local.js`: the user's routes (git-ignored).
 
 ## Darwin facts (verified against live responses)
